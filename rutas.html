@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Rutas – TripleA Travel</title>
+<style>
+/* =========================== RESET ============================ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+body { font-family: 'Segoe UI', Arial, sans-serif; background: #f2f2f2; color: #1b2330; -webkit-font-smoothing: antialiased; }
+
+/* =========================== HEADER ============================ */
+header{
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding: 12px 28px;
+  background: linear-gradient(90deg,#2457a6 0%, #1a61ff 60%, #3a8cff 100%);
+  color: white;
+  z-index: 1000;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+}
+.logo{ font-size: 22px; font-weight: 800; letter-spacing:0.5px; }
+nav a{
+  color:white;
+  text-decoration:none;
+  font-weight:600;
+  margin-left:14px;
+  padding:8px 12px;
+  border-radius:8px;
+  transition:0.25s;
+}
+nav a:hover{ background: rgba(255,255,255,0.12); }
+nav a.active{ background: rgba(255,255,255,0.26); }
+
+/* =========================== HERO ============================ */
+.hero-mini{ padding: 110px 20px 30px; text-align:center; }
+.hero-mini h1{ font-size: 42px; font-weight: 800; color: #2457a6; line-height: 1.2; }
+.hero-mini p{ color:#415675; margin-top:6px; font-size:16px; }
+
+/* =========================== TIMELINE ============================ */
+.timeline {
+  max-width:1100px;
+  margin:0 auto 60px;
+  padding:40px 20px 80px;
+  position:relative;
+}
+.timeline::before {
+  content:"";
+  position:absolute;
+  top:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:6px;
+  height:100%;
+  background:linear-gradient(180deg,#1a75ff,#2457a6);
+  border-radius:20px;
+  box-shadow:0 0 20px rgba(0,0,0,0.15);
+}
+.dia { display:flex; justify-content:flex-start; align-items:flex-start; margin:50px 0; position:relative; }
+.dia:nth-child(even){ flex-direction:row-reverse; }
+.dia::before {
+  content:"";
+  position:absolute;
+  top:20px;
+  left:50%;
+  transform:translateX(-50%);
+  width:22px;
+  height:22px;
+  background:#2457a6;
+  border-radius:50%;
+  border:4px solid white;
+  box-shadow:0 0 12px rgba(0,0,0,0.2);
+}
+.card {
+  width:45%;
+  background:white;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 6px 18px rgba(0,0,0,0.12);
+  border:1px solid rgba(0,0,0,0.09);
+  transform:translateY(50px);
+  opacity:0;
+  transition: all 0.6s ease-out;
+  position: relative;
+}
+.card .text { padding:24px; }
+.card h3 { font-size:22px; font-weight:800; margin-bottom:10px; color:#2457a6; }
+.card p { line-height:1.7; font-size:15.8px; color:#2f3f55; }
+
+/* ======================= ETIQUETA DE TIEMPO MEJORADA ======================= */
+.tiempo-box {
+  position: absolute;
+  top:16px;
+  right:16px;
+  background: linear-gradient(135deg,#2457a6,#3a8cff);
+  color: #fff;
+  font-weight: 700;
+  padding: 10px 16px;
+  border-radius: 20px;
+  font-size: 0.95em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+.tiempo-box::before { content:"⏱"; font-size:1.1em; }
+
+/* =========================== CARRUSEL ============================ */
+.carousel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 16px 16px 0 0;
+}
+.carousel-track {
+  display: flex;
+  transition: transform 0.5s ease;
+}
+.carousel img {
+  width: 100%;
+  flex-shrink: 0;
+  height: 240px;
+  object-fit: cover;
+}
+.carousel-buttons {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  display:flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+  padding: 0 10px;
+}
+.carousel-buttons button {
+  background: rgba(0,0,0,0.4);
+  border:none;
+  color:white;
+  font-size:20px;
+  padding:6px 10px;
+  border-radius:50%;
+  cursor:pointer;
+  transition:0.3s;
+}
+.carousel-buttons button:hover { background: rgba(0,0,0,0.7); }
+
+/* =========================== RESPONSIVE ============================ */
+@media(max-width:900px){
+  .timeline::before{ left:20px; }
+  .dia{ flex-direction:column !important; padding-left:40px; }
+  .dia::before{ left:20px; }
+  .card{ width:100%; }
+  .hero-mini h1{ font-size:32px; }
+}
+@media(max-width:600px){ nav a{ padding:6px 8px; font-size:14px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">TripleA Travel</div>
+  <nav>
+    <a href="destinos.html">Destinos</a>
+    <a href="itinerario.html">Itinerario</a>
+    <a href="hoteles.html">Hoteles</a>
+    <a href="rutas.html" class="active">Rutas</a>
+    <a href="incluye.html">Incluye</a>
+  </nav>
+</header>
+<section class="hero-mini">
+  <h1>Aventura 360: Rutas</h1>
+  <p>San Gil · Barichara · Villanueva · Villavicencio</p>
+</section>
+
+<div class="timeline">
+    <div class="dia">
+    <div class="card">
+      <div class="tiempo-box">7 horas</div>
+      <div class="carousel">
+        <div class="carousel-track">
+          <img src="imagenes/ruta1.jpg" alt="Día 1 - Imagen 1">
+          <img src="imagenes/ruta2.jpg" alt="Día 1 - Imagen 2">
+        </div>
+        <div class="carousel-buttons">
+          <button class="prev">&#10094;</button>
+          <button class="next">&#10095;</button>
+        </div>
+      </div>
+      <div class="text">
+        <h3>DÍA 1 – FONCE • Naturaleza viva & adrenalina sobre el Río</h3>
+        <p>Tu aventura comienza en San Gil, un destino donde la naturaleza vibra y la adrenalina se siente desde el primer instante. Empezaremos a las 10:30 am en el Parque El Gallineral que te recibe con sus árboles gigantes cubiertos de “barbas de viejo”, un paisaje mágico que te envuelve mientras recorres senderos verdes y llenos de historia. Este primer contacto con la naturaleza sanileña abre el camino para una experiencia cargada de emoción.</p>
+        <p>A partir de las 2:00 p.m., el Río Fonce marca el ritmo del día con uno de los deportes más emblemáticos de la región: el rafting. Entre risas, agua y trabajo en equipo, navegarás rápidos de nivel básico–intermedio que mezclan aventura y seguridad, mientras el cañón te regala postales impresionantes. Es el equilibrio perfecto entre diversión, energía y conexión con el paisaje.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Día 2 -->
+  <div class="dia">
+    <div class="card">
+      <div class="tiempo-box">7 horas</div>
+      <div class="carousel">
+        <div class="carousel-track">
+          <img src="imagenes/ruta3.jpg" alt="Día 2 - Imagen 1">
+          <img src="imagenes/ruta4.jpg" alt="Día 2 - Imagen 2">
+          <img src="imagenes/ruta5.jpg" alt="Día 2 - Imagen 3">
+        </div>
+        <div class="carousel-buttons">
+          <button class="prev">&#10094;</button>
+          <button class="next">&#10095;</button>
+        </div>
+      </div>
+      <div class="text">
+        <h3>DÍA 2 – BARICHARA & VILLANUEVA • Patrimonio, tradición y vistas que enamoran</h3>
+        <p>Barichara, conocido como el pueblo más lindo de Colombia, te transporta desde las 9:00 a.m a un viaje en el tiempo. Sus calles empedradas, casas de tapia pisada y miradores naturales crean una atmósfera tranquila y encantadora. Desde el Mirador del Mico, la panorámica del cañón te invita a capturar fotos únicas y a contemplar la belleza del paisaje.</p>
+        <p>El recorrido continúa por talleres artesanales donde descubrirás técnicas ancestrales en piedra, papel y tierra, sumergiéndote en la cultura viva del pueblo. Más tarde, Villanueva aporta un toque dulce y pintoresco con sus famosos helados artesanales y el Mirador Limoncito, un espacio ideal para fotos panorámicas memorables llenas de luz y colores vibrantes.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Día 3 -->
+  <div class="dia">
+    <div class="card">
+      <div class="tiempo-box">8 horas</div>
+      <div class="carousel">
+        <div class="carousel-track">
+          <img src="imagenes/ruta6.jpg" alt="Día 3 - Imagen 1">
+          <img src="imagenes/ruta7.jpg" alt="Día 3 - Imagen 2">
+          <img src="imagenes/ruta8.jpg" alt="Día 3 - Imagen 3">
+        </div>
+        <div class="carousel-buttons">
+          <button class="prev">&#10094;</button>
+          <button class="next">&#10095;</button>
+        </div>
+      </div>
+      <div class="text">
+        <h3>DÍA 3 – CAÑÓN DEL CHICAMOCHA & MAR AZUL SPA • Grandeza natural & aventura panorámica</h3>
+        <p>Iniciaremos a las 9:00a.m para sumergirnos en unas horas de relajación en Mar Azul SPA, la cual nos prepará para enfrentar el siguiente atractivo lleno de aventura y naturaleza. Aquí empezaremos a las 11:00 a.m en la majestuosidad del Cañón del Chicamocha que se convierte en la protagonista del día. Miradores infinitos, montañas enormes y brisas frescas acompañan tu recorrido por el Parque Nacional del Chicamocha, un lugar donde cada rincón sorprende.</p>
+        <p>Con el Pasaporte Panachi disfrutarás de espacios temáticos, atracciones y vistas que parecen sacadas de un cuadro. Es un encuentro directo con uno de los paisajes más imponentes de Colombia, ideal para fotografiar, explorar y dejarte maravillar por la inmensidad del cañón.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Día 4 -->
+  <div class="dia">
+    <div class="card">
+      <div class="tiempo-box">8 horas</div>
+      <div class="carousel">
+        <div class="carousel-track">
+          <img src="imagenes/ruta9.jpg" alt="Día 4 - Imagen 1">
+          <img src="imagenes/ruta10.jpg" alt="Día 4 - Imagen 2">
+          <img src="imagenes/ruta11.jpg" alt="Día 4 - Imagen 3">
+        </div>
+        <div class="carousel-buttons">
+          <button class="prev">&#10094;</button>
+          <button class="next">&#10095;</button>
+        </div>
+      </div>
+      <div class="text">
+        <h3>DÍA 4 – VILLAVICENCIO • Cuatrimotos, cabalgata y rumba llanera</h3>
+        <p>Esta aventura comenzará a la 1:30 p.m. En Cumaral vivirás una experiencia sobre cuatrimotos que mezcla velocidad, tierra, viento y libertad total. Recorrerás caminos naturales mientras el paisaje llanero se despliega ante ti en todo su esplendor.</p>
+        <p>La siguiente jornada continúa a las 3:30 p.m. con una cabalgata tranquila que conecta con la esencia cultural del llano: praderas amplias, atardeceres dorados y una atmósfera que transmite paz. Para cerrar con energía, la rumba comenzará a las 10:00 p.m en Los Capachos, sumergiéndote en el ambiente festivo característico de Villavicencio.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Día 5 -->
+  <div class="dia">
+    <div class="card">
+      <div class="tiempo-box">6 horas</div>
+      <div class="carousel">
+        <div class="carousel-track">
+          <img src="imagenes/ruta12.jpg" alt="Día 5 - Imagen 1">
+          <img src="imagenes/ruta13.jpg" alt="Día 5 - Imagen 2">
+        </div>
+        <div class="carousel-buttons">
+          <button class="prev">&#10094;</button>
+          <button class="next">&#10095;</button>
+        </div>
+      </div>
+      <div class="text">
+        <h3>DÍA 5 – PRIMAVERA URBANA • Relajación, compras y naturaleza urbana</h3>
+        <p>Este viaje comenzará a las 10:00 a.m en Primavera Urbana que combina zonas comerciales con espacios verdes, senderos naturales y estanques llenos de peces que crean un ambiente relajante para despedir la experiencia. Es el lugar ideal para comprar recuerdos, disfrutar de un almuerzo a tu gusto y caminar entre naturaleza urbana antes de tomar el vuelo de regreso.</p>
+        <p>Una despedida tranquila y armoniosa que completa una ruta llena de aventura, cultura, paisajes y momentos que se quedarán contigo.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// Carruseles de imágenes
+document.querySelectorAll('.carousel').forEach(carousel => {
+  const track = carousel.querySelector('.carousel-track');
+  const images = track.children;
+  let index = 0;
+
+  const prev = carousel.querySelector('.prev');
+  const next = carousel.querySelector('.next');
+
+  prev.addEventListener('click', () => {
+    index = (index - 1 + images.length) % images.length;
+    track.style.transform = `translateX(-${index * 100}%)`;
+  });
+
+  next.addEventListener('click', () => {
+    index = (index + 1) % images.length;
+    track.style.transform = `translateX(-${index * 100}%)`;
+  });
+});
+
+// Efecto de aparición al hacer scroll
+const cards = document.querySelectorAll('.card');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.style.transform = 'translateY(0)';
+      entry.target.style.opacity = 1;
+    }
+  });
+}, {threshold: 0.2});
+cards.forEach(card => observer.observe(card));
+</script>
+</body>
+</html>

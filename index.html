@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Paquete Turístico</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Arial, sans-serif; /* Fuente mejorada */
+    }
+
+    body {
+        background: #f2f2f2;
+        overflow-x: hidden;
+        width: 100vw;
+        min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+        background: linear-gradient(90deg, #2457a6, #1a61ff);
+        padding: 18px 50px;
+        color: white;
+        font-size: 22px; /* Igual que destinos */
+        font-weight: 800;
+        width: 100%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+        transition: all 0.3s ease;
+    }
+
+    /* Hero */
+    .hero {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        padding-left: 50px;
+        background: url('imagenes/fondo.jpg') no-repeat center center;
+        background-size: cover;
+        overflow: hidden;
+    }
+
+    /* Overlay */
+    .hero::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(0,0,0,0.45);
+        z-index: 0;
+    }
+
+    /* Hero content */
+    .hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 600px;
+        opacity: 0;
+        animation: slideIn 1s ease forwards;
+    }
+
+    @keyframes slideIn {
+        0% { transform: translateX(-40px); opacity: 0; }
+        100% { transform: translateX(0); opacity: 1; }
+    }
+
+    h1 {
+        font-size: 42px;
+        font-weight: 800;
+        color: #ffffff;
+        margin-bottom: 25px;
+        line-height: 1.2;
+        text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+    }
+
+    /* Info box */
+    .info-box {
+        background: white;
+        padding: 25px 35px;
+        border-radius: 16px;
+        width: 480px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+        margin-bottom: 25px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .info-box:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+    }
+
+    .left {
+        font-size: 18px;
+        color: #001020;
+        font-weight: 700;
+    }
+    .left .price {
+        font-size: 28px;
+        font-weight: 800;
+        margin-top: 5px;
+        color: #2457a6;
+    }
+    .left .desc {
+        font-size: 14px;
+        font-weight: 500;
+        margin-top: 5px;
+        color: #415675;
+    }
+
+    .divider {
+        width: 2px;
+        height: 70px;
+        background: linear-gradient(to bottom, #2457a6, #1a61ff);
+        margin: 0 18px;
+        border-radius: 2px;
+    }
+
+    .right {
+        font-size: 18px;
+        color: #001020;
+        font-weight: 700;
+        text-align: right;
+    }
+
+    /* Botón */
+    .btn-ver {
+        display: inline-block;
+        background: linear-gradient(90deg, #1a61ff, #3a8cff);
+        padding: 14px 35px;
+        font-size: 20px;
+        font-weight: 700;
+        color: white;
+        border-radius: 12px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .btn-ver:hover {
+        background: linear-gradient(90deg, #004fcc, #1a61ff);
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        header {
+            padding: 18px 20px;
+        }
+
+        .hero {
+            padding-left: 20px;
+            height: 90vh;
+        }
+
+        h1 {
+            font-size: 32px;
+        }
+
+        .info-box {
+            flex-direction: column;
+            width: 100%;
+            text-align: center;
+        }
+
+        .divider {
+            display: none;
+        }
+
+        .right {
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .btn-ver {
+            font-size: 18px;
+            padding: 12px 25px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<header>TripleA Travel</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Aventura 360: San Gil & Villavicencio</h1>
+
+        <div class="info-box">
+            <div class="left">
+                Desde
+                <div class="price">3.599.000 COP</div>
+                <div class="desc">Por persona</div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="right">
+                5 días<br />4 noches
+            </div>
+        </div>
+
+        <a class="btn-ver" href="destinos.html">Ver más →</a>
+    </div>
+</section>
+
+</body>
+</html>

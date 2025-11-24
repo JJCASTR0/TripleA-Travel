@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aventura 360: Incluye / No incluye</title>
+
+<style>
+/* =========================== RESET ============================ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f2f2f2;
+  color: #1b2330;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================== HEADER ============================ */
+header{
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding: 12px 28px;
+  background: linear-gradient(90deg,#2457a6 0%, #1a61ff 60%, #3a8cff 100%);
+  color: white;
+  z-index: 1000;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+}
+.logo{ 
+  font-size: 22px; 
+  font-weight: 800; 
+  letter-spacing:0.5px; 
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  font-weight:600;
+  margin-left:14px;
+  padding:8px 12px;
+  border-radius:8px;
+  transition:0.25s;
+}
+nav a:hover{ 
+  background: rgba(255,255,255,0.12); 
+}
+nav a.active{
+  background: rgba(255,255,255,0.26);
+}
+
+/* =========================== HERO ============================ */
+.hero-mini{
+  padding: 110px 20px 30px;
+  text-align:center;
+}
+.hero-mini h1{
+  font-size: 42px;
+  font-weight: 800;
+  color: #2457a6;
+  line-height: 1.2;
+}
+.hero-mini p{
+  color:#415675;
+  margin-top:6px;
+  font-size:16px;
+}
+
+/* =========================== INCLUYE / NO INCLUYE ============================ */
+section#incluye {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+section#incluye h2 {
+  text-align: center;
+  font-size: 2rem;
+  color: #2457a6;
+  margin-bottom: 40px;
+}
+
+.incluyo-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+}
+
+.inc-card {
+  flex: 1 1 400px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.6s ease, transform 0.6s ease;
+  opacity: 0;
+  transform: translateY(50px);
+}
+
+.inc-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 28px rgba(0,0,0,0.15);
+}
+
+.inc-card h3 {
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.incluye-card h3::before { content: "✅"; color: #28a745; margin-right: 10px; }
+.noincluye-card h3::before { content: "❌"; color: #dc3545; margin-right: 10px; }
+
+.inc-card ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.inc-card ul li {
+  position: relative;
+  margin-bottom: 12px;
+  padding-left: 28px;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.inc-card ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.inc-card ul ul li {
+  padding-left: 20px;
+}
+
+.inc-card ul li strong {
+  font-weight: 700;
+}
+
+/* =========================== RESPONSIVE ============================ */
+@media(max-width:600px){
+  .hero-mini h1{ font-size:32px; }
+  .inc-card { flex: 1 1 100%; }
+  .inc-card h3{ font-size:1.4rem; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">TripleA Travel</div>
+    <nav>
+        <a href="destinos.html">Destinos</a>
+        <a href="itinerario.html">Itinerario</a>
+        <a href="hoteles.html">Hoteles</a>
+        <a href="rutas.html">Rutas</a>
+        <a href="incluye.html" class="active">Incluye</a>
+    </nav>
+</header>
+
+<section class="hero-mini">
+    <h1>Aventura 360: Incluye / No incluye</h1>
+    <p>Todo lo que necesitas para tu viaje sin sorpresas</p>
+</section>
+
+<section id="incluye">
+  <div class="incluyo-grid">
+
+    <!-- Incluye -->
+    <div class="inc-card incluye-card">
+      <h3>Incluye</h3>
+      <ul>
+        <li>🏨 <strong>Hospedaje:</strong> Alojamiento durante todo el itinerario en:
+          <ul>
+            <li>Hotel Casa Posada Don Chepe (2 noches)</li>
+            <li>Hotel Alejandría (1 noche)</li>
+            <li>Hotel Hacaritama Colonial (1 noche)</li>
+          </ul>
+        </li>
+        <li>🍴 <strong>Alimentación:</strong>
+          <ul>
+            <li>Desayunos según programación</li>
+            <li>Almuerzos según programación</li>
+            <li>Snack incluido</li>
+            <li>Cena incluida en hotel (Villavicencio)</li>
+          </ul>
+        </li>
+        <li>🎟️ <strong>Actividades y entradas:</strong>
+          <ul>
+            <li>Entrada al Parque Gallineral</li>
+            <li>Rafting</li>
+            <li>De la tierra – Casa Taller</li>
+            <li>Spa Mar Azul</li>
+            <li>Parque Nacional del Chicamocha</li>
+            <li>Columpio extremo</li>
+            <li>Cuatrimotos</li>
+            <li>Burrolandia</li>
+          </ul>
+        </li>
+        <li>🚐 <strong>Otros servicios:</strong>
+          <ul>
+            <li>Guía turístico</li>
+            <li>Transporte privado</li>
+            <li>Asistencia médica</li>
+            <li>Tiquetes aéreos Bucaramanga-Bogotá-Villavicencio</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <!-- No incluye -->
+    <div class="inc-card noincluye-card">
+      <h3>No incluye</h3>
+      <ul>
+        <li>🍽️ Una cena y un almuerzo del primer día</li>
+        <li>🥤 Bebidas en las comidas</li>
+        <li>🏨 Impuestos hoteleros</li>
+        <li>💰 Gastos personales y servicios no especificados</li>
+        <li>🎒 Excursiones personales adicionales</li>
+        <li>🛄 Exceso de equipaje</li>
+        <li>🎉 Gastos en discoteca</li>
+        <li>⛽ Diferencias por alzas en combustible o tasas aéreas</li>
+        <li>🕒 Recargos por Early Check In o Late Check Out</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<script>
+// Efecto de aparición al hacer scroll para tarjetas
+const incCards = document.querySelectorAll('.inc-card');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.style.opacity = 1;
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, {threshold: 0.2});
+
+incCards.forEach(card => observer.observe(card));
+</script>
+
+</body>
+</html>

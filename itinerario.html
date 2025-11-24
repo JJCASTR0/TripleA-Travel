@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Itinerario – TripleA Travel</title>
+<style>
+/* =========================== RESET ============================ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f2f2f2;
+  color: #1b2330;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================== HEADER ============================ */
+header{
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding: 12px 28px;
+  background: linear-gradient(90deg,#2457a6 0%, #1a61ff 60%, #3a8cff 100%);
+  color: white;
+  z-index: 1000;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+}
+.logo{ 
+  font-size: 22px; 
+  font-weight: 800; 
+  letter-spacing:0.5px; 
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  font-weight:600;
+  margin-left:14px;
+  padding:8px 12px;
+  border-radius:8px;
+  transition:0.25s;
+}
+nav a:hover{ 
+  background: rgba(255,255,255,0.12); 
+}
+nav a.active{
+  background: rgba(255,255,255,0.26);
+}
+
+/* =========================== HERO ============================ */
+.hero-itinerario{
+  padding: 110px 20px 30px;
+  text-align:center;
+}
+.hero-itinerario h1{
+  font-size: 42px;
+  font-weight: 800;
+  color: #2457a6;
+  line-height: 1.2;
+}
+.hero-itinerario p{
+  color:#415675;
+  margin-top:6px;
+  font-size:16px;
+}
+
+/* ===================== ITINERARIO ===================== */
+.itinerario-container {
+  max-width: 900px;
+  margin: 0 auto 60px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+  position: relative;
+}
+
+/* ---------- DÍA ITINERARIO ---------- */
+.dia-itinerario {
+  background: linear-gradient(145deg, #ffffff, #e8f1ff);
+  border-radius: 18px;
+  padding: 30px 35px;
+  border-left: 6px solid #2457a6;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  position: relative;
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: all 0.8s ease;
+}
+.dia-itinerario.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+.dia-itinerario::before {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: -18px;
+  width: 14px;
+  height: 14px;
+  background: #2457a6;
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+.dia-itinerario h3 {
+  font-size: 22px;
+  color: #2457a6;
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+.dia-itinerario p {
+  font-size: 16px;
+  color: #2f3f55;
+  margin-bottom: 14px;
+  text-align: justify;
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media(max-width:900px){
+  .hero-itinerario h1 { font-size: 36px; }
+  .dia-itinerario { padding: 25px 20px; }
+}
+@media(max-width:600px){
+  nav a { padding: 6px 10px; font-size: 14px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">TripleA Travel</div>
+  <nav>
+    <a href="destinos.html">Destinos</a>
+    <a href="itinerario.html" class="active">Itinerario</a>
+    <a href="hoteles.html">Hoteles</a>
+    <a href="rutas.html">Rutas</a>
+    <a href="incluye.html">Incluye</a>
+  </nav>
+</header>
+
+<section class="hero-itinerario">
+  <h1>Aventura 360: Itinerario</h1>
+  <p>San Gil · Barichara · Villanueva · Villavicencio</p>
+</section>
+
+<section class="itinerario-container">
+
+  <!-- Día 1 -->
+  <div class="dia-itinerario">
+    <h3>DIA 1 — Jueves 11 de Junio GALLINERAL- RAFTING</h3>
+    <p>A las 08:00 a.m., los viajeros llegan al Aeropuerto Los Pozos de San Gil, donde nuestro equipo los recibirá para iniciar el traslado hacia el Hotel Casa Posada Don Chepe. Al llegar al hotel, podrán realizar el registro inicial y dejar su equipaje. Posteriormente, alrededor de las 09:00 a.m., haremos una breve parada en un establecimiento local para que puedan tomar un desayuno incluido y así probar sabores típicos de la región; luego continuaremos caminando hacia la siguiente actividad.</p>
+    <p>Más adelante, a las 10:30 a.m., iniciaremos la visita al Parque Natural El Gallineral. Allí los viajeros podrán recorrer senderos rodeados de árboles centenarios cubiertos de “barbas de viejo”, explorar puentes, jardines y miradores, además de conocer la historia y la importancia ecológica del lugar. En este momento los viajeros tendrán su espacio para tomar su almuerzo (no incluido) se le recomienda el restaurante que está dentro del parque.</p>
+    <p>Más tarde, a las 02:00 p.m., llegará nuestro transporte privado para llevarlos al punto de encuentro dónde se realizará la actividad de rafting en el Río Fonce. Durante esta experiencia, los participantes recibirán instrucciones de seguridad y serán acompañados por guías certificados mientras navegan rápidos de nivel básico–intermedio, ideales para vivir adrenalina y al mismo tiempo disfrutar del paisaje natural del cañón. Esta actividad se desarrollará hasta aproximadamente las 05:30 p.m., tomaremos nuevamente el transporte privado para regresar al hotel a recibir oficialmente su habitación.</p>
+    <p>Finalmente, al llegar al Hotel Casa Posada Don Chepe, los viajeros podrán descansar y posteriormente disfrutar de una cena (no incluida) recomendamos restaurantes cercanos: La Colonial, El Maná y El Balcón Sangileño. Con esto concluye el recorrido del Día 1, dejando tiempo libre para relajarse y prepararse para las experiencias del día siguiente.</p>
+  </div>
+
+  <!-- Día 2 -->
+  <div class="dia-itinerario">
+    <h3>Día 2 – Viernes 12 de Junio - BARICHARA- CASA TALLER- VILLANUEVA</h3>
+    <p>Nuestros viajeros inician el día tomando un desayuno incluido a las 8:00 a.m. A las 09:00 a.m., Llegara nuestro transporte privado que los llevará rumbo al Mirador del Mico, uno de los puntos panorámicos más emblemáticos de Barichara. En este lugar, los viajeros podrán disfrutar de una vista espectacular del cañón, capturar fotografías únicas y caminar por sus plataformas seguras.</p>
+    <p>Posteriormente, alrededor de las 10:00 a.m., daremos inicio al tour guiado por Barichara, considerado uno de los pueblos más bellos de Colombia. Durante este recorrido, los viajeros tendrán la oportunidad de caminar por sus calles empedradas, apreciar las tradicionales casas de tapia pisada, visitar la Plaza Principal y la Catedral de la Inmaculada Concepción, además de conocer talleres artesanales en el lugar de la tierra “Casa taller” dedicados al trabajo en piedra, papel y tapia, donde podrán descubrir técnicas locales. También disfrutarán de miradores naturales y rincones perfectos para fotografías, permitiendo apreciar la magia, tranquilidad y arquitectura colonial que caracterizan a este destino.</p>
+    <p>Al finalizar el tour, hacia las 12:30 p.m., los viajeros disfrutarán de un almuerzo incluido en el restaurante “El Puntal”, un espacio ideal para recargar energías antes de continuar explorando los alrededores. Más tarde, a la 01:30 p.m., tomaremos nuevamente nuestro transporte privado para dirigirnos al municipio de Villanueva, donde visitaremos el Parque Principal. Allí, los viajeros podrán deleitarse con los famosos helados artesanales (no incluidos) y aprovechar para comprar souvenirs locales característicos de la región (no incluido).</p>
+    <p>Luego, aproximadamente a las 03:00 p.m., continuaremos hacia el Mirador Limoncito, un lugar perfecto para capturar fotografías espectaculares gracias a sus escenas panorámicas únicas y a sus áreas destinadas para fotos de estilo “extremo”, pero completamente seguras para los visitantes. Finalmente, alrededor de las 04:45 p.m., tomaremos el transporte privado de regreso al hotel, La cena no está incluida, pero cerca del hotel los viajeros encontrarán excelentes opciones como La Colonial, El Maná y El Balcón Sangileño. Dando por terminadas las actividades del Día 2.</p>
+  </div>
+
+  <!-- Día 3 -->
+  <div class="dia-itinerario">
+    <h3>Día 3 – Sábado 13 de Junio - MAR AZUL SPA -PARQUE NACIONAL CHICAMOCHA</h3>
+    <p>A las 08:00 a.m., iniciamos nuestro último día realizando el check-out en el hotel. Los viajeros entregarán sus habitaciones y se prepararán para una jornada que combina relajación, naturaleza y aventura. Más tarde, alrededor de las 09:00 a.m., tomaremos el transporte privado hacia MAR AZUL Spa, donde los turistas serán recibidos con un desayuno liviano pensado para comenzar el día con bienestar y energía. En este espacio podrán relajarse, estirar el cuerpo, disfrutar de ambientes tranquilos y prepararse para la tarde extrema que les espera en el emblemático Cañón del Chicamocha.</p>
+    <p>Posteriormente, a las 11:00 a.m., partiremos hacia el Parque Nacional del Chicamocha (PANACHI),  uno de los atractivos más imponentes de Colombia gracias a su paisaje montañoso y sus vistas impactantes del cañón. </p>
+    <p>Almuerzo incluido. Durante la visita, los viajeros tendrán la posibilidad de recorrer plazas, miradores y zonas temáticas, admirar el Cañón del Chicamocha desde distintos puntos panorámicos y disfrutar de las atracciones incluidas con el Pasaporte Panachi adulto, completamente cubierto dentro del paquete. La estancia en el parque se extederá hasta las 6:30 p.m., momento en el que también se entregará un snack incluido para recargar energía mientras continúan explorando.</p>
+    <p>Más tarde, a las 06:30 p.m., tomaremos el transporte privado rumbo a Bucaramanga para finalizar el recorrido del día. Finalmente, hacia las 08:20 p.m., los viajeros realizarán el check-in en el Hotel Alejandria concluyendo así este Día 3 lleno de bienestar, naturaleza y grandes momentos.</p>
+  </div>
+
+  <!-- Día 4 -->
+  <div class="dia-itinerario">
+    <h3>Día 4 – Domingo 14 de junio-  Villavicencio: CUATRIMOTOS LLANOS - BURROLANDIA - LOS CAPACHOS</h3>
+    <p>Iniciaremos el Día 4 con el check-out en Bucaramanga a las 4:30 a.m. para luego dirigirnos al aeropuerto Palonegro y tomar el vuelo BUCARAMANGA–BOGOTÁ –VILLAVICENCIO, que sale a las 6:00 a.m. y llega a Villavicencio a las 10:20 a.m. Tendrán tiempo para tomar el desayuno (No incluido) y luego tomaremos nuestro transporte privado hacia el Hotel Hacaritama Colonial, donde dejaremos el equipaje y nos dispondremos a disfrutar de un almuerzo incluido a las 12:00 p.m.</p>
+    <p>A la 1:30 p.m., comenzará nuestra jornada aventurera rumbo a Cumaral Meta para vivir la experiencia de Cuatrimotos Llanos, una actividad llena de adrenalina en la que los viajeros podrán recorrer senderos llenos de naturaleza, atravesar terrenos irregulares, sentir la velocidad en caminos de tierra y disfrutar del paisaje llanero en su máxima expresión. Es una experiencia vibrante que mezcla velocidad, risas y contacto directo con el entorno natural.</p>
+    <p>Luego, alrededor de las 3:30 p.m., continuaremos la aventura desplazándonos en el transporte privado hacia Cairo-Burrolandia, donde realizaremos una actividad tradicional de la región: un recorrido a caballo. Aquí los viajeros podrán cabalgar por praderas amplias, sentir la tranquilidad del llano, admirar atardeceres únicos y conectar con la esencia auténtica de la vida llanera. Es una experiencia suave, cultural y profundamente inmersiva que complementa perfectamente la adrenalina vivida en las cuatrimotos.</p>
+    <p>A las 5:00 p.m, regresaremos al hotel para que los viajeros tengan tiempo de ducharse, descansar un momento y prepararse para la noche. La cena en el hotel está incluida, garantizando un momento de relajación antes de continuar con la diversión. </p>
+    <p>Finalmente, a las 10:00 p.m. nos dirigiremos a “los Capachos” (no incluye gastos en la discoteca), uno de los sitios de rumba más reconocidos de Villavicencio, donde los viajeros podrán bailar, disfrutar de la música y vivir el ambiente festivo característico de los llanos colombianos. Así concluye el Día 4, una jornada que combina aventura, cultura llanera y diversión nocturna.</p>
+  </div>
+
+  <!-- Día 5 -->
+  <div class="dia-itinerario">
+    <h3>Día 5 – Lunes 15 de Junio CENTRO COMERCIAL PRIMAVERA URBANA</h3>
+    <p>El día comienza con un desayuno incluido en el hotel disponible hasta las 10:00 a.m., permitiendo a los viajeros disfrutar de una mañana tranquila. Después de desayunar, podrán relajarse en la piscina y en las zonas recreativas del hotel, aprovechando este tiempo para descansar y disfrutar del ambiente antes de la salida. Hacia la 1:00 p.m. se realizará el check-out, y en ese momento recogeremos al grupo en el transporte privado para llevarlos al Centro Comercial Primavera Urbana, un espacio moderno donde podrán almorzar libremente (no incluido), hacer compras y recorrer sus tiendas. Además, podrán caminar por su sendero ecológico, un espacio natural dentro del centro comercial perfecto para relajarse, y disfrutar de los estanques con peces, una experiencia tranquila y agradable.</p>
+    <p>A las 4:00 p.m. el transporte privado recogerá nuevamente a los turistas para llevarlos al aeropuerto, marcando así el final del Día 5 y de todo el paquete turístico.</p>
+  </div>
+
+</section>
+
+<script>
+// Animación de aparición al hacer scroll
+const dias = document.querySelectorAll('.dia-itinerario');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+    }
+  });
+},{ threshold:0.2 });
+dias.forEach(dia => observer.observe(dia));
+</script>
+
+</body>
+</html>

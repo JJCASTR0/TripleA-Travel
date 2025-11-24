@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aventura 360 – Destinos</title>
+
+<style>
+/* =========================== RESET ============================ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f2f2f2;
+  color: #1b2330;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================== HEADER ============================ */
+header{
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding: 12px 28px;
+  background: linear-gradient(90deg,#2457a6 0%, #1a61ff 60%, #3a8cff 100%);
+  color: white;
+  z-index: 1000;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+}
+.logo{ 
+  font-size: 22px; 
+  font-weight: 800; 
+  letter-spacing:0.5px; 
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  font-weight:600;
+  margin-left:14px;
+  padding:8px 12px;
+  border-radius:8px;
+  transition:0.25s;
+}
+nav a:hover{ 
+  background: rgba(255,255,255,0.12); 
+}
+nav a.active{
+  background: rgba(255,255,255,0.26);
+}
+
+/* =========================== HERO ============================ */
+.hero-mini{
+  padding: 110px 20px 30px;
+  text-align:center;
+}
+.hero-mini h1{
+  font-size: 42px;
+  font-weight: 800;
+  color: #2457a6;
+  line-height: 1.2;
+}
+.hero-mini p{
+  color:#415675;
+  margin-top:6px;
+  font-size:16px;
+}
+
+/* =========================== CARRUSEL ============================ */
+.carousel-container{
+  position: relative;
+  max-width:1200px;
+  margin:0 auto 30px;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 10px 35px rgba(10,30,80,0.12);
+}
+.carousel-track{
+  display: flex;
+  width: 400%;
+  transition: transform 0.5s ease;
+}
+.carousel-slide{
+  width: 25%;
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  transition: transform 0.5s ease;
+}
+.carousel-slide img{
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.carousel-slide:hover img{
+  transform: scale(1.1); /* Zoom al pasar el mouse */
+}
+.city-label{
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: linear-gradient(135deg,#2457a6,#3a8cff);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 16px;
+  font-weight: 700;
+  font-size: 1.2em;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Botones */
+.carousel-btn{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  background:rgba(0,0,0,0.35);
+  color:white;
+  border:none;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  cursor:pointer;
+  font-size:20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:0.25s;
+  z-index:10;
+}
+.carousel-btn:hover{
+  background:rgba(7,32,71,0.85);
+}
+.carousel-btn.prev{left:14px;}
+.carousel-btn.next{right:14px;}
+
+/* Puntos */
+.carousel-dots{
+  text-align:center;
+  position:absolute;
+  bottom:14px;
+  width:100%;
+  display:flex;
+  justify-content:center;
+  gap:10px;
+}
+.carousel-dots span{
+  width:12px;
+  height:12px;
+  background:rgba(255,255,255,0.5);
+  border-radius:50%;
+  cursor:pointer;
+  transition:0.3s;
+}
+.carousel-dots .active{
+  background:#2457a6;
+}
+
+/* ==================== TARJETAS ==================== */
+.cards-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+  max-width:1200px;
+  margin:0 auto 40px;
+}
+.card{
+  background:white;
+  padding:20px;
+  border-radius:14px;
+  box-shadow:0 10px 30px rgba(16,40,90,0.08);
+  border:1px solid rgba(35,90,185,0.06);
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.6s ease;
+}
+.card.visible{
+  opacity: 1;
+  transform: translateY(0);
+}
+.card h3{
+  font-size:22px;
+  color:#2457a6;
+  margin-bottom:12px;
+}
+.card p{
+  font-size:15px;
+  color:#415675;
+  line-height:1.6;
+  margin-bottom:10px;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media(max-width:900px){
+  .carousel-slide img{height:320px;}
+  .hero-mini h1{font-size:28px;}
+  .cards-grid{grid-template-columns:1fr;}
+}
+@media(max-width:500px){
+  .carousel-slide img{height:260px;}
+  nav a{font-size:14px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">TripleA Travel</div>
+    <nav>
+        <a href="destinos.html" class="active">Destinos</a>
+        <a href="itinerario.html">Itinerario</a>
+        <a href="hoteles.html">Hoteles</a>
+        <a href="rutas.html">Rutas</a>
+        <a href="incluye.html">Incluye</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero-mini">
+  <h1>Aventura 360: Destinos</h1>
+  <p>San Gil · Barichara · Villanueva · Villavicencio</p>
+</section>
+
+<!-- CARRUSEL -->
+<div class="carousel-container" data-carousel>
+  <button class="carousel-btn prev">❮</button>
+  <button class="carousel-btn next">❯</button>
+  <div class="carousel-track">
+    <div class="carousel-slide">
+      <img src="imagenes/sangil1.jpg" alt="San Gil">
+      <div class="city-label">San Gil</div>
+    </div>
+    <div class="carousel-slide">
+      <img src="imagenes/barichara1.jpg" alt="Barichara">
+      <div class="city-label">Barichara</div>
+    </div>
+    <div class="carousel-slide">
+      <img src="imagenes/villanueva1.jpg" alt="Villanueva">
+      <div class="city-label">Villanueva</div>
+    </div>
+    <div class="carousel-slide">
+      <img src="imagenes/villavicencio1.jpg" alt="Villavicencio">
+      <div class="city-label">Villavicencio</div>
+    </div>
+  </div>
+  <div class="carousel-dots"></div>
+</div>
+
+<!-- TARJETAS -->
+<div class="cards-grid">
+    <div class="card">
+        <h3>San Gil</h3>
+        <p><strong>Descripción e historia:</strong> San Gil está en el corazón de Santander, rodeado de montañas verdes de la cordillera Oriental y muy cerca del famoso río Fonce. Fundado en 1689, pasó de ser un pueblo colonial dedicado al comercio y la agricultura a convertirse en la Capital del Turismo de Aventura en Colombia. Su evolución mezcla tradición, cultura y emociones fuertes, haciendo que cada visita tenga un toque especial. El paisaje natural lo convierte en el escenario perfecto para vivir aventuras inolvidables.</p>
+        <p><strong>Ubicación geográfica:</strong> San Gil se encuentra en Santander, muy cerca del río Fonce y rodeado de montañas. Es fácilmente accesible desde las principales rutas de la región, siendo un punto estratégico dentro del corredor turístico de Santander.</p>
+        <p><strong>Clima:</strong> San Gil tiene un clima cálido y agradable, con temperaturas entre 22°C y 27°C. Sus días son ideales para actividades extremas y sus noches frescas permiten descansar después de la aventura.</p>
+    </div>
+
+    <div class="card">
+        <h3>Barichara</h3>
+        <p><strong>Descripción e historia:</strong> Barichara es un encantador pueblo colonial famoso por su arquitectura en piedra y su atmósfera tranquila. Fundado en 1705, ha sido declarado Monumento Nacional por su arquitectura conservada. Sus calles empedradas y miradores naturales lo convierten en un destino ideal para relajarse, y ofrece talleres artesanales, historia y paisajes perfectos para fotografías. Es un lugar que invita a recorrerlo a pie y disfrutar cada detalle.</p>
+        <p><strong>Ubicación geográfica:</strong> Barichara está ubicado en el departamento de Santander, a 40 minutos de San Gil, sobre una meseta con vistas al Cañón del Río Suárez. Tiene fácil conexión hacia Guane y Villanueva, formando parte importante del corredor turístico de la región.</p>
+        <p><strong>Clima:</strong> Su clima es cálido y templado durante todo el año, con temperaturas entre 22°C y 28°C. Los días son soleados y las noches frescas, ideales para caminar, visitar miradores y realizar actividades al aire libre.</p>
+    </div>
+
+    <div class="card">
+        <h3>Villanueva</h3>
+        <p><strong>Descripción e historia:</strong> Villanueva es un acogedor pueblo santandereano rodeado de montañas y naturaleza. Su ambiente tranquilo, sus miradores y sus tradiciones culturales lo convierten en un destino perfecto para descansar. Ofrece experiencias rurales auténticas, gastronomía típica y hermosos paisajes campestres. Es ideal para viajeros que buscan desconexión, contacto con la naturaleza y tranquilidad.</p>
+        <p><strong>Ubicación geográfica:</strong> Villanueva está ubicado en Santander, a 15 minutos de Barichara, sobre una zona montañosa con vistas al Cañón del Río Suárez. Tiene fácil acceso desde San Gil y Barichara, conectando con rutas hacia Guane y otros destinos naturales de la región.</p>
+        <p><strong>Clima:</strong> Su clima es cálido y agradable, con temperaturas entre 22°C y 29°C. Los días suelen ser soleados y las noches templadas, ideales para actividades al aire libre y recorridos rurales.</p>
+    </div>
+
+    <div class="card">
+        <h3>Villavicencio</h3>
+        <p><strong>Descripción e historia:</strong> Villavicencio, conocida como la "Puerta del Llano", está situada en el departamento del Meta, al pie de la cordillera Oriental y bordeando extensas planicies llaneras. Fundada en 1840, nació como un pequeño asentamiento rodeado de ríos y ganado. Con el tiempo, se convirtió en un símbolo de libertad, baile, cultura y tradición llanera, ofreciendo una combinación única de paisaje y cultura.</p>
+        <p><strong>Ubicación geográfica:</strong> Villavicencio se encuentra en el Meta, en la transición entre la cordillera Oriental y los llanos orientales. Su ubicación estratégica permite un fácil acceso desde rutas principales de la región y la conecta con otros destinos turísticos importantes.</p>
+        <p><strong>Clima:</strong> La ciudad posee un clima tropical cálido, con temperaturas entre 24°C y 33°C. Es perfecta para actividades al aire libre, aventura y días de relajación rodeados de naturaleza, con tardes soleadas y noches tibias.</p>
+    </div>
+</div>
+
+<script>
+/* ===================== CARRUSEL ===================== */
+const carousels = document.querySelectorAll("[data-carousel]");
+carousels.forEach(carousel=>{
+  const track = carousel.querySelector(".carousel-track");
+  const slides = Array.from(track.children);
+  const prev = carousel.querySelector(".prev");
+  const next = carousel.querySelector(".next");
+  const dotsContainer = carousel.querySelector(".carousel-dots");
+  let index=0;
+
+  slides.forEach((_,i)=>{
+    const dot=document.createElement("span");
+    if(i===0) dot.classList.add("active");
+    dotsContainer.appendChild(dot);
+  });
+  const dots=Array.from(dotsContainer.children);
+
+  function updateCarousel(){
+    track.style.transform=`translateX(-${index*25}%)`;
+    dots.forEach(d=>d.classList.remove("active"));
+    dots[index].classList.add("active");
+  }
+
+  prev.onclick=()=>{index=(index-1+slides.length)%slides.length;updateCarousel();}
+  next.onclick=()=>{index=(index+1)%slides.length;updateCarousel();}
+  dots.forEach((dot,i)=>{dot.onclick=()=>{index=i;updateCarousel();}});
+});
+
+/* ===================== ANIMACIÓN TARJETAS ===================== */
+const cards = document.querySelectorAll('.card');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+    }
+  });
+}, {threshold: 0.2});
+cards.forEach(card => observer.observe(card));
+</script>
+
+</body>
+</html>

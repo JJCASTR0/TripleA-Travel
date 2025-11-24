@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hoteles Aventura 360</title>
+
+<style>
+/* =========================== RESET ============================ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f2f2f2;
+  color: #1b2330;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================== HEADER ============================ */
+header{
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding: 12px 28px;
+  background: linear-gradient(90deg,#2457a6 0%, #1a61ff 60%, #3a8cff 100%);
+  color: white;
+  z-index: 1000;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+}
+.logo{ 
+  font-size: 22px; 
+  font-weight: 800; 
+  letter-spacing:0.5px; 
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  font-weight:600;
+  margin-left:14px;
+  padding:8px 12px;
+  border-radius:8px;
+  transition:0.25s;
+}
+nav a:hover{ 
+  background: rgba(255,255,255,0.12); 
+}
+nav a.active{
+  background: rgba(255,255,255,0.26);
+}
+
+/* =========================== HERO ============================ */
+.hero-mini{
+  padding: 110px 20px 30px;
+  text-align:center;
+}
+.hero-mini h1{
+  font-size: 42px;
+  font-weight: 800;
+  color: #2457a6;
+  line-height: 1.2;
+}
+.hero-mini p{
+  color:#415675;
+  margin-top:6px;
+  font-size:16px;
+}
+
+/* =========================== HOTELES ============================ */
+#hoteles {
+  max-width: 1200px;
+  margin: 20px auto; /* menos margen superior */
+  padding: 0 20px;
+}
+#hoteles h2{
+  font-size:32px;
+  font-weight:800;
+  color:#2457a6;
+  margin-bottom:32px;
+  text-align:center;
+}
+
+/* Grid de hoteles */
+.hotel-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap:24px;
+}
+
+/* Tarjeta hotel */
+.hotel-card{
+  background:white;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 6px 18px rgba(0,0,0,0.12);
+  border:1px solid rgba(0,0,0,0.09);
+  position: relative;
+  transform: translateY(20px);
+  opacity: 0;
+  animation: fadeInCard 0.6s forwards;
+}
+.hotel-card:nth-child(1){ animation-delay:0.1s; }
+.hotel-card:nth-child(2){ animation-delay:0.3s; }
+.hotel-card:nth-child(3){ animation-delay:0.5s; }
+
+/* Imagen */
+.hotel-card img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+}
+
+/* Badge ciudad */
+.ciudad-badge{
+  position:absolute;
+  top:12px;
+  left:12px;
+  background: linear-gradient(135deg,#2457a6,#3a8cff);
+  color:#fff;
+  padding:6px 14px;
+  border-radius:16px;
+  font-weight:700;
+  font-size:0.9em;
+  box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Contenido */
+.hotel-content{
+  padding:20px;
+  background: rgba(255,255,255,0.95);
+}
+.hotel-content h3{
+  font-size:22px;
+  color:#2457a6;
+  font-weight:800;
+  margin-bottom:6px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+/* Estrellas de categoría */
+.stars{
+  color:#FFD700;
+  font-size:1em;
+}
+.hotel-content p{
+  font-size:15px;
+  line-height:1.6;
+  color:#2f3f55;
+  margin-bottom:12px;
+}
+
+/* Servicios con iconos */
+.services{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:16px;
+}
+.service{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  background:#e6f0ff;
+  color:#2457a6;
+  padding:6px 10px;
+  border-radius:12px;
+  font-size:0.9em;
+  font-weight:600;
+}
+
+/* Animaciones */
+@keyframes fadeInCard{
+  to{ transform:translateY(0); opacity:1; }
+}
+
+/* Responsive */
+@media(max-width:600px){
+  .hero-mini h1{ font-size:32px; }
+  .hotel-content h3{ font-size:20px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">TripleA Travel</div>
+    <nav>
+        <a href="destinos.html">Destinos</a>
+        <a href="itinerario.html">Itinerario</a>
+        <a href="hoteles.html" class="active">Hoteles</a>
+        <a href="rutas.html">Rutas</a>
+        <a href="incluye.html">Incluye</a>
+    </nav>
+</header>
+
+<section class="hero-mini">
+    <h1>Aventura 360: Hoteles</h1>
+    <p>Confort y descanso tras tus días de aventura.</p>
+</section>
+
+<section id="hoteles">
+
+    <div class="hotel-grid">
+        <!-- Hotel 1 -->
+        <div class="hotel-card">
+            <img src="imagenes/hotel1.jpg" alt="Hotel Casa Posada Don Chepe">
+            <span class="ciudad-badge">San Gil</span>
+            <div class="hotel-content">
+                <h3>Casa Posada Don Chepe <span class="stars">⭐⭐</span></h3>
+                <p>es un alojamiento acogedor y tradicional que ofrece una estadía tranquila en San Gil. Su ambiente familiar y su estilo sencillo la convierten en una opción ideal para quienes buscan comodidad, cercanía y un lugar con encanto para descansar.</p>
+                <div class="services">
+                    <div class="service">📶 Wifi</div>
+                    <div class="service">🕒 Atención 24hrs</div>
+                    <div class="service">🐾 Mascotas</div>
+                    <div class="service">🍽 Desayuno americano</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hotel 2 -->
+        <div class="hotel-card">
+            <img src="imagenes/hotel2.jpg" alt="Alejandría Coliving Suite">
+            <span class="ciudad-badge">Bucaramanga</span>
+            <div class="hotel-content">
+                <h3>Alejandría Coliving Suite <span class="stars">⭐⭐⭐⭐</span></h3>
+                <p>Coliving inspirado en Santorini y la grandeza de Alejandro Magno. Espacios blancos, toques azules y diseño industrial crean un ambiente único.</p>
+                <div class="services">
+                    <div class="service">📶 Wifi</div>
+                    <div class="service">📺 TV pantalla plana</div>
+                    <div class="service">🏋️ Gimnasio</div>
+                    <div class="service">🍽 Desayuno americano</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hotel 3 -->
+        <div class="hotel-card">
+            <img src="imagenes/hotel3.jpg" alt="Hotel Hacaritama Colonial">
+            <span class="ciudad-badge">Villavicencio</span>
+            <div class="hotel-content">
+                <h3>Hotel Hacaritama Colonial <span class="stars">⭐⭐⭐</span></h3>
+                <p>Destaca por su ambiente cálido y su estilo tradicional, ofreciendo una experiencia tranquila y confortable. Sus espacios evocan un aire colonial que lo hace ideal para quienes buscan un lugar acogedor y con encanto durante su estadía.</p>
+                <div class="services">
+                    <div class="service">📶 Wifi</div>
+                    <div class="service">📺 TV pantalla plana</div>
+                    <div class="service">🍹 Minibar</div>
+                    <div class="service">🍽 Desayuno buffet</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>
